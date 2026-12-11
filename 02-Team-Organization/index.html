@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../static/logo304.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
             
 
     
@@ -290,7 +290,7 @@
   
     
   
-  Team 103 Design Ideation
+  Design Ideation
 
       </a>
     </li>
@@ -322,13 +322,70 @@
   
   
     <li class="md-tabs__item">
+      <a href="../Connections/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Team Connections
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../07-Software%20Proposal/" class="md-tabs__link">
         
   
   
     
   
-  Software Proposal
+  Software Design
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Reflection/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reflection
 
       </a>
     </li>
@@ -518,6 +575,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#roles-and-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles and responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -594,7 +662,7 @@
   <span class="md-ellipsis">
     
   
-    Team 103 Design Ideation
+    Design Ideation
   
 
     
@@ -641,6 +709,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../Connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../07-Software%20Proposal/" class="md-nav__link">
         
   
@@ -648,7 +743,61 @@
   <span class="md-ellipsis">
     
   
-    Software Proposal
+    Software Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Reflection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection
   
 
     
@@ -672,12 +821,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
         
       
         
@@ -772,6 +915,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#roles-and-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles and responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -808,15 +962,46 @@
   <h1>Team Organization</h1>
 
 <h2 id="team-charter">Team Charter</h2>
-<p>After discussing our shared goals and expectations, Team 103 agreed that our main objective is to work collaboratively to design and develop a reliable embedded systems product while strengthening our engineering and teamwork skills. As a team, we aim to communicate effectively, distribute responsibilities fairly, meet project deadlines, apply concepts learned in RAS 304, and produce a final product that demonstrates our technical abilities.</p>
 <blockquote>
-<p>"Team 103 is committed to working collaboratively and responsibly to design a reliable and effective embedded systems product. We will maintain clear communication, share responsibilities, meet deadlines, and support one another while applying and expanding our engineering knowledge throughout the design process."</p>
+<p>We share the work across four boards. Each member is responsible for the design, testing and documentation of their own board. When a change affects a connector, a message or another member’s test, we share it with the group before connecting the boards.</p>
 </blockquote>
 <h2 id="product-mission-statement">Product Mission Statement</h2>
-<p>Since the specific product has not yet been defined, our team developed a mission statement focused on the overall purpose of the product development process. As the project requirements become more specific, the mission statement can be refined to reflect the needs of the intended users and the final product.</p>
 <blockquote>
-<p>"Our mission is to develop a practical, reliable, and user-focused embedded systems product that applies engineering principles to effectively address the needs identified throughout the design process."</p>
+<p>Build a robotic arm controller that students can test one board at a time. A student should be able to follow a command from the computer to a joint motor, see how the encoder measures motion and explain what stops a motor during a fault.</p>
 </blockquote>
+<h2 id="roles-and-responsibilities">Roles and responsibilities</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Team role</th>
+<th>Hardware and software</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elijah Koiki</td>
+<td>Team coordinator</td>
+<td>Conditions the four encoder signals and counts changes in both directions.</td>
+</tr>
+<tr>
+<td>Ayaan Ahmad</td>
+<td>Project planner</td>
+<td>Controls a separate DC motor, measures the driver return current and handles local shutdown.</td>
+</tr>
+<tr>
+<td>Connor Loos</td>
+<td>Assignment leader</td>
+<td>Reads position targets and calculates a drive value for each joint.</td>
+</tr>
+<tr>
+<td>Walker Knaggs</td>
+<td>Project monitor</td>
+<td>Provides the motor driver channels for the two arm joints.</td>
+</tr>
+</tbody>
+</table>
+<p>The main controller has three headers for the other three boards. Our <a href="../Connections/">connection table</a> lists both ends of each proposed cable. The <a href="../Appendix/App-Team-Org/">organization appendix</a> records our meeting schedule and communication plan.</p>
 
 
 
@@ -895,22 +1080,9 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2025 team-name-here
+      Copyright © 2026 RAS 304 Team 103
     </div>
   
-  
-</div>
-      
-        
-<div class="md-social">
-  
-    
-    
-    
-    
-    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 48h112v88c0 39.8 32.2 72 72 72h88v240c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16m160 19.9 92.1 92.1H248c-13.3 0-24-10.7-24-24zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V186.5c0-17-6.7-33.3-18.7-45.3L242.7 18.7C230.7 6.7 214.5 0 197.5 0zm106.2 295.6c8.6-10.1 7.5-25.2-2.6-33.8s-25.2-7.5-33.8 2.6l-48 56c-7.7 9-7.7 22.2 0 31.2l48 56c8.6 10.1 23.8 11.2 33.8 2.6s11.2-23.8 2.6-33.8L135.6 336zm80-31.2c-8.6-10.1-23.8-11.2-33.8-2.6s-11.2 23.8-2.6 33.8l34.6 40.4-34.6 40.4c-8.6 10.1-7.5 25.2 2.6 33.8s25.2 7.5 33.8-2.6l48-56c7.7-9 7.7-22.2 0-31.2z"></path></svg>
-    </a>
   
 </div>
       
@@ -930,7 +1102,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "content.action.edit", "navigation.footer"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

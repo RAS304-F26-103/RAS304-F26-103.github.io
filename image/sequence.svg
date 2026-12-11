@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 750" width="1050" height="750" role="img"><title>UML sequence for joint control and tool status</title><desc>Order of messages proposed for integration, with port names from the separate implementations.</desc><rect width="100%" height="100%" fill="#fff"/>
+<rect x="14" y="18" width="184" height="68" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="106.0" y="46.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Host</text>
+<text x="106.0" y="70.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">USB</text>
+<polyline points="106,86 106,674" fill="none" stroke="#8191a0" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="225" y="18" width="184" height="68" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="317.0" y="46.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Encoders</text>
+<text x="317.0" y="70.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Elijah</text>
+<polyline points="317,86 317,674" fill="none" stroke="#8191a0" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="437" y="18" width="184" height="68" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="529.0" y="46.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Main</text>
+<text x="529.0" y="70.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Connor</text>
+<polyline points="529,86 529,674" fill="none" stroke="#8191a0" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="647" y="18" width="184" height="68" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="739.0" y="46.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Joint driver</text>
+<text x="739.0" y="70.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Walker</text>
+<polyline points="739,86 739,674" fill="none" stroke="#8191a0" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<rect x="852" y="18" width="184" height="68" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="944.0" y="46.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Tool motor</text>
+<text x="944.0" y="70.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Ayaan</text>
+<polyline points="944,86 944,674" fill="none" stroke="#8191a0" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="106,145 529,145" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="529,145 517.0,150.0 517.0,140.0" fill="#374e62"/>
+<rect x="177.5" y="117" width="280.0" height="21" fill="white"/>
+<text x="317.5" y="133" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#223440">Two target angles · UART2</text>
+<rect x="18" y="179" width="440" height="30" fill="white"/>
+<text x="27" y="201" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#254c77">Joint update when a position pair arrives</text>
+<polyline points="317,258 529,258" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="529,258 517.0,263.0 517.0,253.0" fill="#374e62"/>
+<rect x="350.2" y="230" width="145.6" height="21" fill="white"/>
+<text x="423.0" y="246" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#223440">Two positions</text>
+<polyline points="529,286 565,286 565,337 529,337" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="529,337 541.0,332.0 541.0,342.0" fill="#374e62"/>
+<text x="578" y="319" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#223440">Update both loops</text>
+<polyline points="529,395 739,395" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="739,395 727.0,400.0 727.0,390.0" fill="#374e62"/>
+<rect x="550.0" y="367" width="168.0" height="21" fill="white"/>
+<text x="634.0" y="383" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#223440">Two drive bytes</text>
+<rect x="18" y="433" width="360" height="30" fill="white"/>
+<text x="27" y="455" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#254c77">Separate tool status request</text>
+<polyline points="529,512 944,512" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="944,512 932.0,517.0 932.0,507.0" fill="#374e62"/>
+<rect x="624.5" y="484" width="224.0" height="21" fill="white"/>
+<text x="736.5" y="500" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#223440">?  ·  request status</text>
+<polyline points="944,575 529,575" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="529,575 541.0,570.0 541.0,580.0" fill="#374e62"/>
+<rect x="518.1" y="547" width="436.79999999999995" height="21" fill="white"/>
+<text x="736.5" y="563" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#223440">PITCH  ·  state, duty, fault, ADC, peak</text>
+<polyline points="529,648 944,648" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="944,648 932.0,653.0 932.0,643.0" fill="#374e62"/>
+<rect x="568.5" y="620" width="336.0" height="21" fill="white"/>
+<text x="736.5" y="636" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#223440">X  ·  stop an active local jog</text>
+<text x="525" y="713" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Proposed sequence. Tool motion starts at SW1. Joint packet transport still needs integration.</text>
+</svg>

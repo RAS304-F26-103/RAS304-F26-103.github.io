@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../static/logo304.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
             
 
     
@@ -290,7 +290,7 @@
   
     
   
-  Team 103 Design Ideation
+  Design Ideation
 
       </a>
     </li>
@@ -322,13 +322,70 @@
   
   
     <li class="md-tabs__item">
+      <a href="../Connections/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Team Connections
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../07-Software%20Proposal/" class="md-tabs__link">
         
   
   
     
   
-  Software Proposal
+  Software Design
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Reflection/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reflection
 
       </a>
     </li>
@@ -559,6 +616,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="2. Expert user interview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-interview-shaped-the-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the interview shaped the design
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -968,7 +1042,7 @@
   <span class="md-ellipsis">
     
   
-    Team 103 Design Ideation
+    Design Ideation
   
 
     
@@ -1015,6 +1089,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../Connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../07-Software%20Proposal/" class="md-nav__link">
         
   
@@ -1022,7 +1123,61 @@
   <span class="md-ellipsis">
     
   
-    Software Proposal
+    Software Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Reflection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection
   
 
     
@@ -1046,12 +1201,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1160,6 +1309,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="2. Expert user interview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-interview-shaped-the-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the interview shaped the design
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1556,8 +1722,7 @@
   <h1>User Needs and Benchmarking</h1>
 
 <h2 id="1-stakeholder-mapping">1. Stakeholder Mapping</h2>
-<p><strong>What is our group trying to accomplish?</strong>
-We want to make the motor control system for the main arms joints of a robotic arm</p>
+<p>The proposed arm has two joint motors and a separate motor at the tool end. A student should be able to tell which motor received a command, whether its shaft turned and why the drive stopped.</p>
 <h3 id="stakeholders-list">Stakeholders list</h3>
 <table>
 <thead>
@@ -1612,38 +1777,75 @@ A2: The most common issues are difficult configuration, poor documentation, comm
 <p><strong>Q3: What sort of things do you think a student would want to have in a motor controller in a robotic arm? For example, what things do you think would make it better for students to use the Dobot Robotic arms?</strong><br>
 A3: Students would benefit from a simple, user-friendly interface, clear error messages, built-in safety limits, easy calibration, and example code for common programming languages. Good documentation and visualization tools for motor status and movement would also make learning much easier.  </p>
 <hr>
+<h3 id="how-the-interview-shaped-the-design">How the interview shaped the design</h3>
+<p>Professor Okun identified communication errors and limited diagnostics as problems during setup. Those problems can look identical at the shaft. A motor that stays still could be waiting for a command, blocked by a fault or disconnected. On the tool-end board, the indicators help narrow down the cause before we check the motor leads. D4 and D5 indicate power, D7 indicates a disarmed drive, and a status request reports the operating state and fault input.</p>
+<p>For position feedback, the first check is whether the shaft count changes in the expected direction. On the encoder board, both counts rose on the first run and fell on reversal. Encoder 2 went from 46,089 to 10,164. Its reading stayed positive even though the change was −35,925 counts. That distinction matters when a student is trying to check direction. Measuring joint angle still requires a reference position and a conversion from counts to degrees.</p>
+<p>See the <a href="https://mahmad62asu.github.io/RAS304-Individual-Datasheet/microcontroller-code.html">tool-end motor controls and indicators</a> and the <a href="https://kek-koiki.github.io/kkoiki_RAS304_F26/07-Microcontroller-Code/">encoder bench results</a>.</p>
 <h2 id="3-voice-of-the-customer-benchmarking">3. Voice of the customer benchmarking</h2>
+<p>We compared four products at different points in the control system. The servo test covers mechanical repeatability. The controller documentation covers feedback, setup and reporting faults. The tables summarize the sources and the needs we drew from them. Prices are from the original comparison.</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>What stood out</th>
+<th>How it applies to our design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feetech STS3215</td>
+<td>The test measured the end of a lever as well as the encoder steps.</td>
+<td>Counts give us a first indication of motion. To assess repeatability, measure the joint at the same target after approaching from both directions.</td>
+</tr>
+<tr>
+<td>STEPFOC</td>
+<td>The LED shows a general state and a command reports the specific error.</td>
+<td>The tool-end board LEDs give a quick check. The <code>?</code> reply adds the fault level, mode and raw ADC readings from the current sensor.</td>
+</tr>
+<tr>
+<td>ODrive S1</td>
+<td>Its absolute feedback and input filtering address startup and noise.</td>
+<td>The Rev D encoder board filters its A/B signals. Its incremental counts start at zero, so a known reference is needed after a reset.</td>
+</tr>
+<tr>
+<td>REV SPARK MAX</td>
+<td>USB setup allows testing before the full system is connected.</td>
+<td>The Nano debugger gives a way to inspect both shaft counts while the controller link is still being integrated.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="search-1">Search #1</h3>
 <p><strong>Keywords:</strong> "Robotic Arm Servomotor"<br>
-<strong>Source:</strong> Feetech Testing &amp; Analysis documentation<br>
-<strong>Source Link:</strong> <a href="https://robonine.com/testing-of-feetech-sts3215-servomotor-backlash-repeatability-and-torque/">Testing of Feetech STS3215 Servomotor</a>  </p>
+<strong>Source:</strong> Robo9, <a href="https://robonine.com/testing-of-feetech-sts3215-servomotor-backlash-repeatability-and-torque/">Testing of Feetech STS3215 Servomotor</a></p>
 <h4 id="selected-product">Selected Product</h4>
-<p><strong>Product Under Discussion:</strong> Robotic arm Serial Bus Servo Motor<br>
-* <strong>Price:</strong> $19.90<br>
-* <strong>Source:</strong> ST3215 Serial Bus Servo (12V, 30kg, 360° Magnetic Encoder)  </p>
+<p><strong>Product Under Discussion:</strong> Robotic arm Serial Bus Servo Motor</p>
+<ul>
+<li><strong>Price:</strong> $19.90</li>
+<li><strong>Model:</strong> STS3215 serial bus servo (12 V, 30 kg·cm stall torque, 360° magnetic encoder)</li>
+</ul>
 <h5 id="positive-comments">Positive Comments</h5>
 <table>
 <thead>
 <tr>
-<th>Voice of the Customer</th>
-<th>Restated Customer Need</th>
+<th>Benchmark observation</th>
+<th>User need</th>
 <th>Type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>"The repeatability test... showed a tip deviation of ±0.3 mm, corresponding to an angular repeatability of approximately 0.17°... indicating good positional consistency."</td>
-<td>1. The servomotor should provide high positional consistency and accurate angular repeatability for joint positioning.</td>
+<td>Robo9 measured ±0.3 mm at the tip of a 10 cm lever, or approximately 0.17°.</td>
+<td>1. Check joint repeatability at a known distance from the axis.</td>
 <td>Implicit</td>
 </tr>
 <tr>
-<td>"Compared with the datasheet specifications... the measured repeatability represents about 34 % of the specified backlash and roughly two encoder counts, which is reasonable..."</td>
-<td>2. The motor performance should meet or exceed manufacturer datasheet specifications under unloaded operating conditions.</td>
+<td>The observed deviation was about two encoder steps.</td>
+<td>2. Compare actual spread with the smallest change the encoder can resolve.</td>
 <td>Explicit</td>
 </tr>
 <tr>
-<td>"...encoder resolution 0.088°, backlash ≤0.5°, torque 30 kg-cm, and nominal voltage 12 V..."</td>
-<td>3. The actuator should integrate high encoder resolution and high holding torque in a compact voltage platform</td>
+<td>The 12 V servo combines a 12-bit encoder with a geared output rated at 30 kg·cm stall torque.</td>
+<td>3. Select a motor and position sensor that fit the joint and supply.</td>
 <td>Explicit</td>
 </tr>
 </tbody>
@@ -1652,25 +1854,25 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 <table>
 <thead>
 <tr>
-<th>Voice of the Customer</th>
-<th>Restated Customer Need</th>
+<th>Benchmark observation</th>
+<th>User need</th>
 <th>Type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>"The spring probe compensates for mechanical slack, but the test could be refined or repeated under load to better reflect in-operation performance."</td>
-<td>1. The motor testing should provide clear performance metrics and repeatability under active payload conditions.</td>
+<td>The probe took up some mechanical slack during the test.</td>
+<td>1. Repeat the test with the intended load on the joint.</td>
 <td>Implicit</td>
 </tr>
 <tr>
-<td>"The maximum specified backlash of 0.5° corresponds to about 0.87 mm at a 10 cm radius, which means that gear slop is the dominant source of positioning uncertainty."</td>
-<td>2. Design precautions should minimize mechanical gear backlash to prevent cumulative end-effector jitter in multi-DOF arm assemblies.</td>
+<td>A 0.5° gearbox clearance corresponds to about 0.87 mm at 10 cm.</td>
+<td>2. Limit mechanical play when the joint changes direction.</td>
 <td>Implicit</td>
 </tr>
 <tr>
-<td>"With a 12-bit encoder (0.088° resolution), one encoder step yields approximately 0.153 mm of tip movement at a 10 cm arm radius, making encoder discretization a noticeable factor in high-precision control."</td>
-<td>3. High-precision applications require higher-resolution encoders to reduce tip deviation errors when using longer lever arms.</td>
+<td>One encoder step represents roughly 0.153 mm at the same radius.</td>
+<td>3. Choose resolution based on the required accuracy at the end of the arm.</td>
 <td>Explicit</td>
 </tr>
 </tbody>
@@ -1678,35 +1880,36 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 <hr>
 <h3 id="search-2">Search #2</h3>
 <p><strong>Keywords:</strong> "Robotic Arm Controller"<br>
-<strong>Source:</strong> STEPFOC Troubleshooting documentation<br>
-<strong>Source Link:</strong> <a href="https://source-robotics.github.io/STEPFOC-docs/troubleshooting/">STEPFOC Docs</a>  </p>
+<strong>Guide:</strong> <a href="https://docs.source-robotics.com/STEPFOC-docs/103/troubleshooting/">STEPFOC Docs</a></p>
 <h4 id="selected-product_1">Selected Product</h4>
-<p><strong>Product Under Discussion:</strong> Robotic arm stepper motor controller<br>
-* <strong>Price:</strong> €74,00 EUR<br>
-* <strong>Vendor:</strong> Source Robotics Website  </p>
+<p><strong>Product Under Discussion:</strong> Robotic arm stepper motor controller</p>
+<ul>
+<li><strong>Price:</strong> €74.00</li>
+<li><strong>Vendor:</strong> Source Robotics Website  </li>
+</ul>
 <h5 id="positive-comments_1">Positive Comments</h5>
 <table>
 <thead>
 <tr>
-<th>Voice of the Customer</th>
-<th>Restated Customer Need</th>
+<th>Benchmark observation</th>
+<th>User need</th>
 <th>Type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>"If driver gets over some temperature it will automatically shut down. This is hardware feature of the hardware chip we use and cant be modified in software."</td>
-<td>1. The motor controller should be capable of turning itself off to ensure that it will not destroy itself from overheating.</td>
+<td>STEPFOC distinguishes normal operation, calibration and a fault with different LED patterns.</td>
+<td>1. Recognize the operating state without opening a terminal.</td>
 <td>Implicit</td>
 </tr>
 <tr>
-<td>"In UART mode you can enter #Error to view what errors are active. In CAN mode you can call Send_Respond_State_of_Errors to get a response of all active errors."</td>
-<td>2. There should be a way for users to quickly identify which errors are occurring, and perhaps such an error should be its own object in the driver which can be referenced by the user's own program</td>
+<td>A UART query or CAN message returns the active errors.</td>
+<td>2. Read the specific cause of a stop.</td>
 <td>Implicit</td>
 </tr>
 <tr>
-<td>"Recommended distance between encoder and the magnet is 1mm."</td>
-<td>3. It should be easy for the user to know what the required distance between the motor and the board is.</td>
+<td>The setup guide specifies a 1 mm gap between the magnet and encoder.</td>
+<td>3. Make the sensor mounting requirements clear during assembly.</td>
 <td>Implicit</td>
 </tr>
 </tbody>
@@ -1715,25 +1918,25 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 <table>
 <thead>
 <tr>
-<th>Voice of the Customer</th>
-<th>Restated Customer Need</th>
+<th>Benchmark observation</th>
+<th>User need</th>
 <th>Type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>"Error mode is active if any error on the motor driver is active. List of possible errors: Temperature error, Drv error, Encoder error, Vbus error, Velocity error, Current error, Not calibrated, Received ESTOP, Watchdog error"</td>
-<td>1. It should be easy for the user to identify which of the problems the driver is facing via one or more multicolour LEDs</td>
+<td>The same fault indicator covers several errors, including current and encoder faults.</td>
+<td>1. Provide enough detail to distinguish power and feedback problems.</td>
 <td>Implicit</td>
 </tr>
 <tr>
-<td>"To clear errors you can call UART command #Clear or CAN command Send_Clear_Error. Calling these commands will try to clear the error but if the error is still present it will activate again."</td>
-<td>2. It should be easy for the user to clear any error they are facing, and perhaps it would be best if the user could easily see if the error they are facing has been resolved automatically.</td>
+<td>An error can return immediately if the underlying condition remains.</td>
+<td>2. Show whether a fault is still present before restarting.</td>
 <td>Implicit</td>
 </tr>
 <tr>
-<td>"Magnet too close or touching the sensor of the STEPFOC can brick and even destroy the mcu."</td>
-<td>3. Design precautions should be taken to ensure that the MCU can't be completely destroyed if a magnet is placed too close</td>
+<td>The guide lists incorrect magnet alignment as a possible cause of setup problems.</td>
+<td>3. Allow the sensor position to be checked before calibration.</td>
 <td>Implicit</td>
 </tr>
 </tbody>
@@ -1741,34 +1944,35 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 <hr>
 <h3 id="search-3">Search #3</h3>
 <p><strong>Keywords:</strong> "ODrive S1 robotic motor controller troubleshooting"<br>
-<strong>Source:</strong> ODrive S1 Product Page and ODrive Troubleshooting Documentation<br>
-<strong>Source Link:</strong> <a href="https://shop.odriverobotics.com/products/odrive-s1">ODrive S1 Product Page</a>  </p>
+<strong>Sources:</strong> <a href="https://shop.odriverobotics.com/products/odrive-s1">ODrive S1 Product Page</a> and <a href="https://docs.odriverobotics.com/v/latest/troubleshooting/troubleshooting.html">Troubleshooting</a></p>
 <h4 id="selected-product_2">Selected Product</h4>
-<p><strong>Product Under Discussion:</strong> ODrive S1 Motor Controller<br>
-* <strong>Price:</strong> $149 USD  </p>
+<p><strong>Product Under Discussion:</strong> ODrive S1 Motor Controller</p>
+<ul>
+<li><strong>Price:</strong> $149 USD</li>
+</ul>
 <h5 id="positive-comments_2">Positive Comments</h5>
 <table>
 <thead>
 <tr>
-<th>Voice of the Customer</th>
-<th>Restated Customer Need</th>
+<th>Benchmark observation</th>
+<th>User need</th>
 <th>Type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>The ODrive S1 supports two absolute encoders, allowing precise load positioning and immediate operation after startup.</td>
-<td>1. The motor control system should accurately determine the position of the robotic arm joint after startup.</td>
+<td>The S1 supports two absolute encoders on one axis.</td>
+<td>1. Establish position when the system starts.</td>
 <td>Explicit</td>
 </tr>
 <tr>
-<td>The controller monitors inverter and motor temperatures and automatically reduces motor current as temperatures approach configured limits.</td>
-<td>2. The motor control system should protect itself and the motor from unsafe operating temperatures.</td>
+<td>The board includes a motor thermistor input circuit.</td>
+<td>2. Provide a way to monitor heating if the application requires it.</td>
 <td>Explicit</td>
 </tr>
 <tr>
-<td>The S1 uses locking connectors intended to make wiring harness design and assembly easier</td>
-<td>3. The motor control system should provide reliable electrical connections that remain secure during the operation</td>
+<td>Its feedback connector has a locking mechanism.</td>
+<td>3. Keep the harness connected during motion.</td>
 <td>Explicit</td>
 </tr>
 </tbody>
@@ -1777,25 +1981,25 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 <table>
 <thead>
 <tr>
-<th>Voice of the Customer</th>
-<th>Restated Customer Need</th>
+<th>Benchmark observation</th>
+<th>User need</th>
 <th>Type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ODrive documentation states that encoder noise can result from issues such as long encoder wires and ribbon cables and recommends shielding or twisted-pair wiring.</td>
-<td>1. The motor control system should maintain reliable position feedback in the presence of electrical noise.</td>
+<td>ODrive identifies long encoder cables and nearby motor wiring as possible noise sources.</td>
+<td>1. Keep feedback wiring away from high-current leads.</td>
 <td>Latent</td>
 </tr>
 <tr>
-<td>Troubleshooting documentation states that a motor may vibrate while stationary or continuously make noise when controller gains are incorrectly configured.</td>
-<td>2. The motor control system should maintain stable joint positioning without unwanted vibration or movement.</td>
+<td>Excessive velocity gain can cause vibration at rest.</td>
+<td>2. Make it possible to tune for a steady hold.</td>
 <td>Latent</td>
 </tr>
 <tr>
-<td>ODrive states that inaccurate encoder measurements can cause poor control, spinout errors, erratic behavior, and even damage.</td>
-<td>3. The motor control system should respond safely to inaccurate or unreliable position feedback.</td>
+<td>Shaft speed can exceed the encoder’s operating range.</td>
+<td>3. Check the maximum speed the position sensor can track.</td>
 <td>Latent</td>
 </tr>
 </tbody>
@@ -1803,35 +2007,36 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 <hr>
 <h3 id="search-4">Search #4</h3>
 <p><strong>Keywords:</strong> "Spark max motor controller troubleshooting"<br>
-<strong>Source:</strong> SPARK MAX Motor Controller product page<br>
-<strong>Source Link:</strong> <a href="https://www.revrobotics.com/rev-11-2158/">REV Robotics SPARK MAX</a>  </p>
+<strong>Sources:</strong> <a href="https://www.revrobotics.com/rev-11-2158/">REV Robotics SPARK MAX</a> and <a href="https://docs.revrobotics.com/brushless/spark-max/troubleshooting">Troubleshooting</a></p>
 <h4 id="selected-product_3">Selected Product</h4>
-<p><strong>Product Under Discussion:</strong> SPARK MAX Motor Controller<br>
-* <strong>Vendor:</strong> REV Robotics<br>
-* <strong>Price:</strong> $100  </p>
+<p><strong>Product Under Discussion:</strong> SPARK MAX Motor Controller</p>
+<ul>
+<li><strong>Vendor:</strong> REV Robotics  </li>
+<li><strong>Price:</strong> $100</li>
+</ul>
 <h5 id="positive-comments_3">Positive Comments</h5>
 <table>
 <thead>
 <tr>
-<th>Voice of the Customer</th>
-<th>Restated Customer Need</th>
+<th>Benchmark observation</th>
+<th>User need</th>
 <th>Type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>If you use the Spark Max PID implementation the PID Controller will run on the motor controller and will presumably be faster,</td>
-<td>1. Allowing the PID to run on the motor controller frees up more processing for the main controller.</td>
+<td>The controller includes a closed-loop mode.</td>
+<td>1. Run time-sensitive control calculations near the motor.</td>
 <td>Implicit</td>
 </tr>
 <tr>
-<td>HUGE PROPS to REV for giving every device a USB-C port. You can actually update firmware and set CAN IDs without having to apply power to the device.</td>
-<td>2. Easy access to be able to diagnose issues and update firmware through USB-C</td>
+<td>A USB-C port allows configuration from a PC.</td>
+<td>2. Make each board testable on its own.</td>
 <td>Explicit</td>
 </tr>
 <tr>
-<td>open the REV software and splice the sparkmax into the CAN bus to troubleshoot breaks in the CAN Bus</td>
-<td>3. Ability to access entire CANbus from the USB-C allows easy troubleshooting for all motor controllers even in hard to reach places</td>
+<td>The SPARK MAX supports PWM, CAN and USB.</td>
+<td>3. Document which interface to use for setup and which to use for operation.</td>
 <td>Explicit</td>
 </tr>
 </tbody>
@@ -1840,33 +2045,34 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 <table>
 <thead>
 <tr>
-<th>Voice of the Customer</th>
-<th>Restated Customer Need</th>
+<th>Benchmark observation</th>
+<th>User need</th>
 <th>Type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>"A lot of the FRC CAN motor controllers have proprietary packets so you can't really use them outside of FRC/vendor approved ecosystems."</td>
-<td>1. This motor controller CAN uses proprietary code not allowing it outside of First robotics competitions</td>
+<td>REV lists platform restrictions for CAN and USB control.</td>
+<td>1. Specify supported tools and message formats before integration.</td>
 <td>Explicit</td>
 </tr>
 <tr>
-<td>The REV Hardware Client reports an Over Current Fault on the affected controller. Even with wheels free to spin on chocks, the same controller trips again within seconds of re-enable.</td>
-<td>2. Over current fault is not automatically cleared and will continue to appear until it is cleared</td>
+<td>The motor must stay within the electrical limits of the driver.</td>
+<td>2. Let an operator identify an overcurrent stop and check the cause before another run.</td>
 <td>Explicit</td>
 </tr>
 <tr>
-<td>there is a failure mode within a NEO where if it gets too hot, ie stalled for a long period of time, a short can occur internally. Once this short occurs, it will fry the SparkMAX it's connected to as well.</td>
-<td>3. The motor controller can suffer from a short caused by the motor being stalled, adding a timer or a stall sensor could prevent the flow of power to the controller and motor</td>
+<td>The continuous and short-duration current ratings differ.</td>
+<td>3. Account for both startup current and sustained overloads when choosing protection.</td>
 <td>Explicit</td>
 </tr>
 </tbody>
 </table>
 <hr>
 <h2 id="4-grouped-and-prioritized-list-of-75-unique-user-needs">4. Grouped and Prioritized List of 75 Unique User Needs</h2>
+<p>This list records what we considered at the start of the project. The <a href="../04-Product-Requirements/">product requirements</a> identify the targets for the final boards. The <a href="../05-design-ideation/">design concepts</a> explain which ideas we combined and why.</p>
 <h3 id="on-board-computation">On-board Computation</h3>
-<p><em>Needs Full Kinematic and PID calculations to be easily referenced and shared the fastest way possible between all other controllers.</em></p>
+<p><em>The controller should give the other boards timely access to calculated motor commands.</em></p>
 <ol>
 <li>Forward kinematics solving</li>
 <li>Inverse kinematics solving</li>
@@ -1913,7 +2119,7 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 <li>Significant quantities of poor temperature feedback should throw an error</li>
 <li>Significant electrical noise should throw an error before it damages the controller</li>
 <li>Significant force feedback errors should throw an error</li>
-<li>Significant force beyond a setable limit should throw an error, but the current position should be held</li>
+<li>Significant force beyond a settable limit should throw an error, but the current position should be held</li>
 <li>Significant current feedback errors should throw an error</li>
 <li>Significant current draw beyond the motor's indicated limit should throw an error</li>
 <li>Attempts to path to a zone which is sandwiched between two dead zones should throw an error</li>
@@ -1926,7 +2132,7 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 <li>Errors are ranked on their severity</li>
 <li>Safety boundary constraints</li>
 <li>Automatic temperature shutoff</li>
-<li>A fuse should be included to prevent the user from accidentally overvolting the controller</li>
+<li>Protect the controller against excessive current with a fuse. Address overvoltage separately.</li>
 <li>The controller should be able to understand the position of the arm immediately after being started up</li>
 <li>Controller should be able to have an emergency shut off command which cuts power to the motor</li>
 <li>Controller should be able to stop mid-movement from an external command</li>
@@ -1936,7 +2142,7 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 <h3 id="board-specs">Board Specs</h3>
 <p><em>The controller should be small but hardy in order to improve the range of use cases.</em></p>
 <ol>
-<li>Ambient temperature range from 0-50 C</li>
+<li>Ambient temperature range from 0–50 °C</li>
 <li>Controller should be capable of withstanding external electrical noise</li>
 <li>The controller should consume minimal power</li>
 <li>Controller should be compact</li>
@@ -1973,7 +2179,7 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 <li>Controller should be easy to install</li>
 <li>Components of the PCB should be clearly labelled</li>
 <li>The controller should have a clear diagram in its manual</li>
-<li>The controllers code should be well documented to ensure an end user understands what each function does</li>
+<li>The controller’s code should be well documented to ensure an end user understands what each function does</li>
 <li>Parameters which may be dangerous to edit should be clearly identified as such</li>
 </ol>
 
@@ -2054,22 +2260,9 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2025 team-name-here
+      Copyright © 2026 RAS 304 Team 103
     </div>
   
-  
-</div>
-      
-        
-<div class="md-social">
-  
-    
-    
-    
-    
-    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 48h112v88c0 39.8 32.2 72 72 72h88v240c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16m160 19.9 92.1 92.1H248c-13.3 0-24-10.7-24-24zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V186.5c0-17-6.7-33.3-18.7-45.3L242.7 18.7C230.7 6.7 214.5 0 197.5 0zm106.2 295.6c8.6-10.1 7.5-25.2-2.6-33.8s-25.2-7.5-33.8 2.6l-48 56c-7.7 9-7.7 22.2 0 31.2l48 56c8.6 10.1 23.8 11.2 33.8 2.6s11.2-23.8 2.6-33.8L135.6 336zm80-31.2c-8.6-10.1-23.8-11.2-33.8-2.6s-11.2 23.8-2.6 33.8l34.6 40.4-34.6 40.4c-8.6 10.1-7.5 25.2 2.6 33.8s25.2 7.5 33.8-2.6l48-56c7.7-9 7.7-22.2 0-31.2z"></path></svg>
-    </a>
   
 </div>
       
@@ -2089,7 +2282,7 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "content.action.edit", "navigation.footer"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

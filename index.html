@@ -20,7 +20,7 @@
       
       
       <link rel="icon" href="static/logo304.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
             
 
     
@@ -288,7 +288,7 @@
   
     
   
-  Team 103 Design Ideation
+  Design Ideation
 
       </a>
     </li>
@@ -320,13 +320,70 @@
   
   
     <li class="md-tabs__item">
+      <a href="Connections/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Team Connections
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="07-Software%20Proposal/" class="md-tabs__link">
         
   
   
     
   
-  Software Proposal
+  Software Design
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="Resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="Reflection/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reflection
 
       </a>
     </li>
@@ -479,10 +536,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#team-members-datasheet-links" class="md-nav__link">
+  <a href="#team-members-and-individual-datasheets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Team Members Datasheet links
+        Team Members and Individual Datasheets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bench-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bench tests
       
     </span>
   </a>
@@ -592,7 +660,7 @@
   <span class="md-ellipsis">
     
   
-    Team 103 Design Ideation
+    Design Ideation
   
 
     
@@ -639,6 +707,33 @@
   
   
     <li class="md-nav__item">
+      <a href="Connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="07-Software%20Proposal/" class="md-nav__link">
         
   
@@ -646,7 +741,61 @@
   <span class="md-ellipsis">
     
   
-    Software Proposal
+    Software Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Reflection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection
   
 
     
@@ -670,12 +819,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
         
       
         
@@ -760,10 +903,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#team-members-datasheet-links" class="md-nav__link">
+  <a href="#team-members-and-individual-datasheets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Team Members Datasheet links
+        Team Members and Individual Datasheets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bench-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bench tests
       
     </span>
   </a>
@@ -803,50 +957,51 @@
   
 
 
-  <h1>Home</h1>
-
 <center>
-<font size="8">Motor Controller System<br>
-<font size="5">Team 103<br>
-**Submission: October, 28, 2026**<br>
-Fall 2026<br>
-<font size="4">Arizona State University<br>
-**EGR 304**<br>
-Professor Thangavelu<br>
-
-
-</font></font></font></center><font size="8"><font size="5"><font size="4">
+<h1>Motor Controller System</h1>
+<strong>Team 103</strong><br>
+RAS 304 · Fall 2026<br>
+Arizona State University<br>
+Professor Thangavelu
+</center>
 
 <h2 id="team-introduction">Team Introduction</h2>
-<p>The purpose of this datasheet is to document the work on the design of the motor controller and it's subsystems. This website includes the team organization, benchmarking, requirements, design ideation, block diagram, and the software proposal. </p>
-<p>The motor controller is made up of 4 subsystems in a web formation with the main and temperature subsytems connected to all others with the motor encoder and control subsystems only connected to the control subsystems. The main control performs calculations needed based on the data it recieves from the motor encoder subsystem and sends it out to the motor control system to drive the motors while the temperature subsystem monitors the other subsystems for safety.</p>
-<h2 id="team-members-datasheet-links">Team Members Datasheet links</h2>
+<p>Our project is a controller for a robotic arm with two moving joints. Connor’s board calculates how much to drive each motor from the requested angles and the measured shaft positions. Walker designed the two motor outputs, and Elijah’s board reads both shaft encoders. We plan to use Ayaan’s board for a separate motor at the tool end of the arm. It measures its own motor current and can stop that motor locally. The <a href="06-team-block-diagram/">team block diagram</a> shows how the boards fit together.</p>
+<h2 id="team-members-and-individual-datasheets">Team Members and Individual Datasheets</h2>
 <table>
 <thead>
 <tr>
-<th><strong>Team Member</strong></th>
-<th><strong>Ind Datasheet Links</strong></th>
+<th>Team member</th>
+<th>Subsystem</th>
+<th>Individual datasheet</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Ayaan Ahmad</td>
-<td><a href="https://mahmad62asu.github.io/RAS304-Individual-Datasheet/">AyaanAhmad.GitHub</a></td>
+<td>Tool motor drive and current monitoring</td>
+<td><a href="https://mahmad62asu.github.io/RAS304-Individual-Datasheet/">Motor controller</a></td>
 </tr>
 <tr>
 <td>Connor Loos</td>
-<td><a href="https://cmloos.github.io/cmloos_RAS304_F26/">ConnorLoos.GitHub</a></td>
+<td>Main controller and host communication</td>
+<td><a href="https://cmloos.github.io/cmloos_RAS304_F26/">Main controller</a></td>
 </tr>
 <tr>
 <td>Elijah Koiki</td>
-<td><a href="https://kek-koiki.github.io/kkoiki_RAS304_F26/">ElijahKoiki.GitHub</a></td>
+<td>Encoder signal conditioning and counting</td>
+<td><a href="https://kek-koiki.github.io/kkoiki_RAS304_F26/">Encoder board</a></td>
 </tr>
 <tr>
 <td>Walker Knaggs</td>
-<td><a href="https://wknaggs.github.io/wknaggs_RAS304_F26/">WalkerKnaggs.GitHub</a></td>
+<td>Motor driver for both joints</td>
+<td><a href="https://wknaggs.github.io/wknaggs_RAS304_F26/">Motor driver</a></td>
 </tr>
 </tbody>
-</table></font></font></font>
+</table>
+<h2 id="bench-tests">Bench tests</h2>
+<p>Ayaan’s board turned a DC motor at 80% duty. Elijah measured a change in the direction of the counts on both channels when the shafts reversed. We tested these functions separately. The <a href="Connections/">connection tables</a> show the proposed wiring for a combined test.</p>
+<p>The <a href="07-Software%20Proposal/">software design</a> explains what each program sends and receives. The <a href="Resources/">resources</a> include diagrams and links to the individual bench photos. Our <a href="Reflection/">reflection</a> covers the changes we would make on another build.</p>
 
 
 
@@ -909,22 +1064,9 @@ Professor Thangavelu<br>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2025 team-name-here
+      Copyright © 2026 RAS 304 Team 103
     </div>
   
-  
-</div>
-      
-        
-<div class="md-social">
-  
-    
-    
-    
-    
-    <a href="/2025_fall" target="_blank" rel="noopener" title="2023 Site" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 48h112v88c0 39.8 32.2 72 72 72h88v240c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V64c0-8.8 7.2-16 16-16m160 19.9 92.1 92.1H248c-13.3 0-24-10.7-24-24zM64 0C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h256c35.3 0 64-28.7 64-64V186.5c0-17-6.7-33.3-18.7-45.3L242.7 18.7C230.7 6.7 214.5 0 197.5 0zm106.2 295.6c8.6-10.1 7.5-25.2-2.6-33.8s-25.2-7.5-33.8 2.6l-48 56c-7.7 9-7.7 22.2 0 31.2l48 56c8.6 10.1 23.8 11.2 33.8 2.6s11.2-23.8 2.6-33.8L135.6 336zm80-31.2c-8.6-10.1-23.8-11.2-33.8-2.6s-11.2 23.8-2.6 33.8l34.6 40.4-34.6 40.4c-8.6 10.1-7.5 25.2 2.6 33.8s25.2 7.5 33.8-2.6l48-56c7.7-9 7.7-22.2 0-31.2z"></path></svg>
-    </a>
   
 </div>
       
@@ -944,7 +1086,7 @@ Professor Thangavelu<br>
       <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "content.action.edit", "navigation.footer"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="javascripts/mathjax.js"></script>
       

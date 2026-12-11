@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 714" width="1050" height="714" role="img"><title>Team 103 system block diagram</title><desc>Each of four PCBs has a PIC. Proposed data paths join the main controller to the two-channel motor driver, the encoder board and the separate tool motor board.</desc><rect width="100%" height="100%" fill="#fff"/>
+<text x="525" y="37" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" fill="#223440">Team 103 robotic arm controller</text>
+<rect x="372" y="63" width="306" height="72" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="525.0" y="93.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Host computer</text>
+<text x="525.0" y="117.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Two angle targets</text>
+<polyline points="525,135 525,200" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="525,200 520.0,188.0 530.0,188.0" fill="#374e62"/>
+<text x="540" y="174" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#374e62">USB / UART2</text>
+<rect x="355" y="200" width="340" height="100" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="525.0" y="232.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Connor Loos</text>
+<text x="525.0" y="256.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Main controller</text>
+<text x="525.0" y="280.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Two control loops</text>
+<rect x="23" y="390" width="312" height="116" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="179.0" y="430.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Elijah Koiki</text>
+<text x="179.0" y="454.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">J2 and J3 encoder inputs</text>
+<text x="179.0" y="478.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Two signed counts</text>
+<rect x="369" y="390" width="312" height="116" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="525.0" y="430.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Walker Knaggs</text>
+<text x="525.0" y="454.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Two motor channels</text>
+<text x="525.0" y="478.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Joint motor driver</text>
+<rect x="715" y="390" width="312" height="116" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="871.0" y="430.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Ayaan Ahmad</text>
+<text x="871.0" y="454.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">J4 status and stop</text>
+<text x="871.0" y="478.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Local trip and motor drive</text>
+<polyline points="179,390 179,247 355,247" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="355,247 343.0,252.0 343.0,242.0" fill="#374e62"/>
+<text x="179" y="231" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#223440">Position pair</text>
+<text x="190" y="340" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#374e62">J6 → U2</text>
+<polyline points="525,300 525,390" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="525,390 520.0,378.0 530.0,378.0" fill="#374e62"/>
+<text x="540" y="337" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#223440">Drive pair</text>
+<text x="540" y="361" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#374e62">U1 → H4</text>
+<polyline points="695,247 871,247 871,390" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="871,390 866.0,378.0 876.0,378.0" fill="#374e62"/>
+<polygon points="695,247 707.0,242.0 707.0,252.0" fill="#374e62"/>
+<text x="871" y="231" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#223440">Status / stop</text>
+<text x="881" y="340" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#374e62">U3 ↔ J4</text>
+<rect x="23" y="561" width="312" height="79" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="179.0" y="594.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Two shaft encoders</text>
+<text x="179.0" y="618.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">A and B on each</text>
+<rect x="369" y="561" width="312" height="79" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="525.0" y="594.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Joint motors</text>
+<text x="525.0" y="618.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Pitch and roll proposed</text>
+<rect x="715" y="561" width="312" height="79" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="871.0" y="594.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Tool motor</text>
+<text x="871.0" y="618.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">One DC motor at J6</text>
+<polyline points="179,561 179,506" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="179,506 184.0,518.0 174.0,518.0" fill="#374e62"/>
+<polyline points="525,506 525,561" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="525,561 520.0,549.0 530.0,549.0" fill="#374e62"/>
+<polyline points="871,506 871,561" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="871,561 866.0,549.0 876.0,549.0" fill="#374e62"/>
+<polyline points="369,600 335,600" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon points="335,600 347.0,595.0 347.0,605.0" fill="#374e62"/>
+<text x="525" y="678" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Solid arrows show board functions. Dashed arrows show proposed system connections.</text>
+<text x="525" y="702" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#223440">U1, U2 and U3 are connector references on the main schematic. Each serial link uses ground on pin 8.</text>
+</svg>

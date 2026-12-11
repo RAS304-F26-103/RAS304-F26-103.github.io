@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 594" width="1050" height="594" role="img"><title>UML state diagram of the tool controller</title><desc>Local hold-to-run motion, latched faults, and the separate fault test in SOLO100.c.</desc><rect width="100%" height="100%" fill="#fff"/>
+<circle cx="83" cy="85" r="10" fill="#273c55"/>
+<rect x="397" y="44" width="255" height="83" rx="18" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="524.5" y="79.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">IDLE</text>
+<text x="524.5" y="103.5" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">PWM off</text>
+<polyline points="93,85 397,85" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="397,85 385.0,90.0 385.0,80.0" fill="#374e62"/>
+<text x="238" y="70" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Reset and startup</text>
+<rect x="770" y="230" width="250" height="88" rx="18" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="895.0" y="268.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">JOG</text>
+<text x="895.0" y="292.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">One PWM active</text>
+<polyline points="652,84 895,84 895,230" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="895,230 890.0,218.0 900.0,218.0" fill="#374e62"/>
+<text x="878" y="137" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#223440">SW1 held,</text>
+<text x="878" y="160" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#223440">fault clear</text>
+<polyline points="770,264 612,264 612,127" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="612,127 617.0,139.0 607.0,139.0" fill="#374e62"/>
+<text x="691" y="252" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#223440">Release or X</text>
+<rect x="25" y="230" width="254" height="88" rx="18" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="152.0" y="268.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">TEST_ARM</text>
+<text x="152.0" y="292.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">No motor command</text>
+<polyline points="440,127 440,181 152,181 152,230" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="152,230 147.0,218.0 157.0,218.0" fill="#374e62"/>
+<text x="277" y="165" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#223440">Hold SW0 for 1.2 s</text>
+<rect x="25" y="430" width="254" height="106" rx="18" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="152.0" y="465.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">TEST_FAULT</text>
+<text x="152.0" y="489.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Q1 pulls low, then</text>
+<text x="152.0" y="513.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">TEST_RELEASE</text>
+<polyline points="152,318 152,430" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="152,430 147.0,418.0 157.0,418.0" fill="#374e62"/>
+<text x="165" y="377" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#223440">750 ms</text>
+<rect x="395" y="430" width="258" height="106" rx="18" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="524.0" y="465.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">DEMO_TRIP</text>
+<text x="524.0" y="489.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Test recorded</text>
+<text x="524.0" y="513.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Reset to exit</text>
+<polyline points="279,482 395,482" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="395,482 383.0,487.0 383.0,477.0" fill="#374e62"/>
+<text x="337" y="445" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#223440">Low then</text>
+<text x="337" y="466" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#223440">clear</text>
+<rect x="770" y="430" width="250" height="106" rx="18" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
+<text x="895.0" y="465.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">LOCKED</text>
+<text x="895.0" y="489.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Drive off</text>
+<text x="895.0" y="513.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Reset to exit</text>
+<polyline points="895,318 895,430" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="895,430 890.0,418.0 900.0,418.0" fill="#374e62"/>
+<text x="880" y="379" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#223440">Fault during jog</text>
+<polyline points="227,430 227,405 788,405 788,430" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polygon points="788,430 783.0,418.0 793.0,418.0" fill="#374e62"/>
+<text x="520" y="392" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#223440">Missing assertion or failed release</text>
+<text x="524" y="575" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Main transitions in SOLO100. The hardware latch also blocks both commands independently.</text>
+</svg>
