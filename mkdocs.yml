@@ -40,6 +40,11 @@ markdown_extensions:
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
 
+exclude_docs: |
+  Appendix/another-subfile.md
+  Appendix/basic-markdown-examples.md
+  Appendix/charts.md
+
 draft_docs: |
   **/*_unpublished.md
   **/*_draft.md
@@ -59,11 +64,21 @@ extra_javascript:
 not_in_nav: |
   static
   
-copyright: "Copyright &copy; 2025 team-name-here"
-
+copyright: "Copyright &copy; 2026 RAS 304 Team 103"
 extra:
   generator: false
-  social:
-    - icon: fontawesome/regular/file-code
-      link: /2025_fall
-      name: 2023 Site    
+
+nav:
+  - Home: index.md
+  - Team Organization: 02-Team-Organization.md
+  - User Needs and Benchmarking: 03-User-Needs-and Benchmarking.md
+  - Product Requirements: 04-Product-Requirements.md
+  - Design Ideation: 05-design-ideation.md
+  - Team Block Diagram: 06-team-block-diagram.md
+  - Team Connections: Connections.md
+  - Software Design: 07-Software Proposal.md
+  - Resources: Resources.md
+  - Reflection: Reflection.md
+  - Appendix:
+      - Appendix/index.md
+      - Team Organization: Appendix/App-Team-Org.md

@@ -1,5 +1,7 @@
 ---
-title: Appendix - Main Page
+title: Appendix
 ---
 
-The Appendix is where supporting information goes that is not in the main body.
+## Team records
+
+The [organization record](App-Team-Org.md) contains the team’s goals, weekly availability and division of work. The [connection tables](../Connections.md) list each signal and its source drawing. The [resources page](../Resources.md) collects the diagrams and board documentation.

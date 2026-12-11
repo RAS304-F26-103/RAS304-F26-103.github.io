@@ -4,8 +4,7 @@ title: User Needs and Benchmarking
 
 ## 1. Stakeholder Mapping
 
-**What is our group trying to accomplish?**
-We want to make the motor control system for the main arms joints of a robotic arm
+The proposed arm has two joint motors and a separate motor at the tool end. A student should be able to tell which motor received a command, whether its shaft turned and why the drive stopped.
 
 ### Stakeholders list
 
@@ -35,131 +34,150 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 
 ---
 
+### How the interview shaped the design
+
+Professor Okun identified communication errors and limited diagnostics as problems during setup. Those problems can look identical at the shaft. A motor that stays still could be waiting for a command, blocked by a fault or disconnected. On the tool-end board, the indicators help narrow down the cause before we check the motor leads. D4 and D5 indicate power, D7 indicates a disarmed drive, and a status request reports the operating state and fault input.
+
+For position feedback, the first check is whether the shaft count changes in the expected direction. On the encoder board, both counts rose on the first run and fell on reversal. Encoder 2 went from 46,089 to 10,164. Its reading stayed positive even though the change was −35,925 counts. That distinction matters when a student is trying to check direction. Measuring joint angle still requires a reference position and a conversion from counts to degrees.
+
+See the [tool-end motor controls and indicators](https://mahmad62asu.github.io/RAS304-Individual-Datasheet/microcontroller-code.html) and the [encoder bench results](https://kek-koiki.github.io/kkoiki_RAS304_F26/07-Microcontroller-Code/).
+
 ## 3. Voice of the customer benchmarking
+
+We compared four products at different points in the control system. The servo test covers mechanical repeatability. The controller documentation covers feedback, setup and reporting faults. The tables summarize the sources and the needs we drew from them. Prices are from the original comparison.
+
+| Benchmark | What stood out | How it applies to our design |
+| --- | --- | --- |
+| Feetech STS3215 | The test measured the end of a lever as well as the encoder steps. | Counts give us a first indication of motion. To assess repeatability, measure the joint at the same target after approaching from both directions. |
+| STEPFOC | The LED shows a general state and a command reports the specific error. | The tool-end board LEDs give a quick check. The `?` reply adds the fault level, mode and raw ADC readings from the current sensor. |
+| ODrive S1 | Its absolute feedback and input filtering address startup and noise. | The Rev D encoder board filters its A/B signals. Its incremental counts start at zero, so a known reference is needed after a reset. |
+| REV SPARK MAX | USB setup allows testing before the full system is connected. | The Nano debugger gives a way to inspect both shaft counts while the controller link is still being integrated. |
 
 ### Search #1
 
 **Keywords:** "Robotic Arm Servomotor"  
-**Source:** Feetech Testing & Analysis documentation  
-**Source Link:** [Testing of Feetech STS3215 Servomotor](https://robonine.com/testing-of-feetech-sts3215-servomotor-backlash-repeatability-and-torque/)  
+**Source:** Robo9, [Testing of Feetech STS3215 Servomotor](https://robonine.com/testing-of-feetech-sts3215-servomotor-backlash-repeatability-and-torque/)
 
 #### Selected Product
 
-**Product Under Discussion:** Robotic arm Serial Bus Servo Motor  
-* **Price:** $19.90  
-* **Source:** ST3215 Serial Bus Servo (12V, 30kg, 360° Magnetic Encoder)  
+**Product Under Discussion:** Robotic arm Serial Bus Servo Motor
+
+* **Price:** $19.90
+* **Model:** STS3215 serial bus servo (12 V, 30 kg·cm stall torque, 360° magnetic encoder)
 
 ##### Positive Comments
 
-| Voice of the Customer | Restated Customer Need | Type |
+| Benchmark observation | User need | Type |
 |---|---|---|
-| "The repeatability test... showed a tip deviation of ±0.3 mm, corresponding to an angular repeatability of approximately 0.17°... indicating good positional consistency." | 1. The servomotor should provide high positional consistency and accurate angular repeatability for joint positioning. | Implicit |
-| "Compared with the datasheet specifications... the measured repeatability represents about 34 % of the specified backlash and roughly two encoder counts, which is reasonable..." | 2. The motor performance should meet or exceed manufacturer datasheet specifications under unloaded operating conditions. | Explicit |
-| "...encoder resolution 0.088°, backlash ≤0.5°, torque 30 kg-cm, and nominal voltage 12 V..." | 3. The actuator should integrate high encoder resolution and high holding torque in a compact voltage platform | Explicit |
+| Robo9 measured ±0.3 mm at the tip of a 10 cm lever, or approximately 0.17°. | 1. Check joint repeatability at a known distance from the axis. | Implicit |
+| The observed deviation was about two encoder steps. | 2. Compare actual spread with the smallest change the encoder can resolve. | Explicit |
+| The 12 V servo combines a 12-bit encoder with a geared output rated at 30 kg·cm stall torque. | 3. Select a motor and position sensor that fit the joint and supply. | Explicit |
 
 ##### Negative Comments
 
-| Voice of the Customer | Restated Customer Need | Type |
+| Benchmark observation | User need | Type |
 |---|---|---|
-| "The spring probe compensates for mechanical slack, but the test could be refined or repeated under load to better reflect in-operation performance." | 1. The motor testing should provide clear performance metrics and repeatability under active payload conditions. | Implicit |
-| "The maximum specified backlash of 0.5° corresponds to about 0.87 mm at a 10 cm radius, which means that gear slop is the dominant source of positioning uncertainty." | 2. Design precautions should minimize mechanical gear backlash to prevent cumulative end-effector jitter in multi-DOF arm assemblies. | Implicit |
-| "With a 12-bit encoder (0.088° resolution), one encoder step yields approximately 0.153 mm of tip movement at a 10 cm arm radius, making encoder discretization a noticeable factor in high-precision control." | 3. High-precision applications require higher-resolution encoders to reduce tip deviation errors when using longer lever arms. | Explicit |
+| The probe took up some mechanical slack during the test. | 1. Repeat the test with the intended load on the joint. | Implicit |
+| A 0.5° gearbox clearance corresponds to about 0.87 mm at 10 cm. | 2. Limit mechanical play when the joint changes direction. | Implicit |
+| One encoder step represents roughly 0.153 mm at the same radius. | 3. Choose resolution based on the required accuracy at the end of the arm. | Explicit |
 
 ---
 
 ### Search #2
 
 **Keywords:** "Robotic Arm Controller"  
-**Source:** STEPFOC Troubleshooting documentation  
-**Source Link:** [STEPFOC Docs](https://source-robotics.github.io/STEPFOC-docs/troubleshooting/)  
+**Guide:** [STEPFOC Docs](https://docs.source-robotics.com/STEPFOC-docs/103/troubleshooting/)
 
 #### Selected Product
 
-**Product Under Discussion:** Robotic arm stepper motor controller  
-* **Price:** €74,00 EUR  
+**Product Under Discussion:** Robotic arm stepper motor controller
+
+* **Price:** €74.00
 * **Vendor:** Source Robotics Website  
 
 ##### Positive Comments
 
-| Voice of the Customer | Restated Customer Need | Type |
+| Benchmark observation | User need | Type |
 |---|---|---|
-| "If driver gets over some temperature it will automatically shut down. This is hardware feature of the hardware chip we use and cant be modified in software." | 1. The motor controller should be capable of turning itself off to ensure that it will not destroy itself from overheating. | Implicit |
-| "In UART mode you can enter #Error to view what errors are active. In CAN mode you can call Send_Respond_State_of_Errors to get a response of all active errors." | 2. There should be a way for users to quickly identify which errors are occurring, and perhaps such an error should be its own object in the driver which can be referenced by the user's own program | Implicit |
-| "Recommended distance between encoder and the magnet is 1mm." | 3. It should be easy for the user to know what the required distance between the motor and the board is. | Implicit |
+| STEPFOC distinguishes normal operation, calibration and a fault with different LED patterns. | 1. Recognize the operating state without opening a terminal. | Implicit |
+| A UART query or CAN message returns the active errors. | 2. Read the specific cause of a stop. | Implicit |
+| The setup guide specifies a 1 mm gap between the magnet and encoder. | 3. Make the sensor mounting requirements clear during assembly. | Implicit |
 
 ##### Negative Comments
 
-| Voice of the Customer | Restated Customer Need | Type |
+| Benchmark observation | User need | Type |
 |---|---|---|
-| "Error mode is active if any error on the motor driver is active. List of possible errors: Temperature error, Drv error, Encoder error, Vbus error, Velocity error, Current error, Not calibrated, Received ESTOP, Watchdog error" | 1. It should be easy for the user to identify which of the problems the driver is facing via one or more multicolour LEDs | Implicit |
-| "To clear errors you can call UART command #Clear or CAN command Send_Clear_Error. Calling these commands will try to clear the error but if the error is still present it will activate again." | 2. It should be easy for the user to clear any error they are facing, and perhaps it would be best if the user could easily see if the error they are facing has been resolved automatically. | Implicit |
-| "Magnet too close or touching the sensor of the STEPFOC can brick and even destroy the mcu." | 3. Design precautions should be taken to ensure that the MCU can't be completely destroyed if a magnet is placed too close | Implicit |
+| The same fault indicator covers several errors, including current and encoder faults. | 1. Provide enough detail to distinguish power and feedback problems. | Implicit |
+| An error can return immediately if the underlying condition remains. | 2. Show whether a fault is still present before restarting. | Implicit |
+| The guide lists incorrect magnet alignment as a possible cause of setup problems. | 3. Allow the sensor position to be checked before calibration. | Implicit |
 
 ---
 
 ### Search #3
 
 **Keywords:** "ODrive S1 robotic motor controller troubleshooting"  
-**Source:** ODrive S1 Product Page and ODrive Troubleshooting Documentation  
-**Source Link:** [ODrive S1 Product Page](https://shop.odriverobotics.com/products/odrive-s1)  
+**Sources:** [ODrive S1 Product Page](https://shop.odriverobotics.com/products/odrive-s1) and [Troubleshooting](https://docs.odriverobotics.com/v/latest/troubleshooting/troubleshooting.html)
 
 #### Selected Product
 
-**Product Under Discussion:** ODrive S1 Motor Controller  
-* **Price:** $149 USD  
+**Product Under Discussion:** ODrive S1 Motor Controller
+
+* **Price:** $149 USD
 
 ##### Positive Comments
 
-| Voice of the Customer | Restated Customer Need | Type |
+| Benchmark observation | User need | Type |
 |---|---|---|
-| The ODrive S1 supports two absolute encoders, allowing precise load positioning and immediate operation after startup. | 1. The motor control system should accurately determine the position of the robotic arm joint after startup. | Explicit |
-| The controller monitors inverter and motor temperatures and automatically reduces motor current as temperatures approach configured limits. | 2. The motor control system should protect itself and the motor from unsafe operating temperatures. | Explicit |
-| The S1 uses locking connectors intended to make wiring harness design and assembly easier | 3. The motor control system should provide reliable electrical connections that remain secure during the operation | Explicit |
+| The S1 supports two absolute encoders on one axis. | 1. Establish position when the system starts. | Explicit |
+| The board includes a motor thermistor input circuit. | 2. Provide a way to monitor heating if the application requires it. | Explicit |
+| Its feedback connector has a locking mechanism. | 3. Keep the harness connected during motion. | Explicit |
 
 ##### Negative Comments
 
-| Voice of the Customer | Restated Customer Need | Type |
+| Benchmark observation | User need | Type |
 |---|---|---|
-| ODrive documentation states that encoder noise can result from issues such as long encoder wires and ribbon cables and recommends shielding or twisted-pair wiring. | 1. The motor control system should maintain reliable position feedback in the presence of electrical noise. | Latent |
-| Troubleshooting documentation states that a motor may vibrate while stationary or continuously make noise when controller gains are incorrectly configured. | 2. The motor control system should maintain stable joint positioning without unwanted vibration or movement. | Latent |
-| ODrive states that inaccurate encoder measurements can cause poor control, spinout errors, erratic behavior, and even damage. | 3. The motor control system should respond safely to inaccurate or unreliable position feedback. | Latent |
+| ODrive identifies long encoder cables and nearby motor wiring as possible noise sources. | 1. Keep feedback wiring away from high-current leads. | Latent |
+| Excessive velocity gain can cause vibration at rest. | 2. Make it possible to tune for a steady hold. | Latent |
+| Shaft speed can exceed the encoder’s operating range. | 3. Check the maximum speed the position sensor can track. | Latent |
 
 ---
 
 ### Search #4
 
 **Keywords:** "Spark max motor controller troubleshooting"  
-**Source:** SPARK MAX Motor Controller product page  
-**Source Link:** [REV Robotics SPARK MAX](https://www.revrobotics.com/rev-11-2158/)  
+**Sources:** [REV Robotics SPARK MAX](https://www.revrobotics.com/rev-11-2158/) and [Troubleshooting](https://docs.revrobotics.com/brushless/spark-max/troubleshooting)
 
 #### Selected Product
 
-**Product Under Discussion:** SPARK MAX Motor Controller  
+**Product Under Discussion:** SPARK MAX Motor Controller
+
 * **Vendor:** REV Robotics  
-* **Price:** $100  
+* **Price:** $100
 
 ##### Positive Comments
 
-| Voice of the Customer | Restated Customer Need | Type |
+| Benchmark observation | User need | Type |
 |---|---|---|
-| If you use the Spark Max PID implementation the PID Controller will run on the motor controller and will presumably be faster, | 1. Allowing the PID to run on the motor controller frees up more processing for the main controller. | Implicit |
-| HUGE PROPS to REV for giving every device a USB-C port. You can actually update firmware and set CAN IDs without having to apply power to the device. | 2. Easy access to be able to diagnose issues and update firmware through USB-C | Explicit |
-| open the REV software and splice the sparkmax into the CAN bus to troubleshoot breaks in the CAN Bus | 3. Ability to access entire CANbus from the USB-C allows easy troubleshooting for all motor controllers even in hard to reach places | Explicit |
+| The controller includes a closed-loop mode. | 1. Run time-sensitive control calculations near the motor. | Implicit |
+| A USB-C port allows configuration from a PC. | 2. Make each board testable on its own. | Explicit |
+| The SPARK MAX supports PWM, CAN and USB. | 3. Document which interface to use for setup and which to use for operation. | Explicit |
 
 ##### Negative Comments
 
-| Voice of the Customer | Restated Customer Need | Type |
+| Benchmark observation | User need | Type |
 |---|---|---|
-| "A lot of the FRC CAN motor controllers have proprietary packets so you can't really use them outside of FRC/vendor approved ecosystems." | 1. This motor controller CAN uses proprietary code not allowing it outside of First robotics competitions | Explicit |
-| The REV Hardware Client reports an Over Current Fault on the affected controller. Even with wheels free to spin on chocks, the same controller trips again within seconds of re-enable. | 2. Over current fault is not automatically cleared and will continue to appear until it is cleared | Explicit |
-| there is a failure mode within a NEO where if it gets too hot, ie stalled for a long period of time, a short can occur internally. Once this short occurs, it will fry the SparkMAX it's connected to as well. | 3. The motor controller can suffer from a short caused by the motor being stalled, adding a timer or a stall sensor could prevent the flow of power to the controller and motor | Explicit |
+| REV lists platform restrictions for CAN and USB control. | 1. Specify supported tools and message formats before integration. | Explicit |
+| The motor must stay within the electrical limits of the driver. | 2. Let an operator identify an overcurrent stop and check the cause before another run. | Explicit |
+| The continuous and short-duration current ratings differ. | 3. Account for both startup current and sustained overloads when choosing protection. | Explicit |
 
 ---
 
 ## 4. Grouped and Prioritized List of 75 Unique User Needs
 
+This list records what we considered at the start of the project. The [product requirements](04-Product-Requirements.md) identify the targets for the final boards. The [design concepts](05-design-ideation.md) explain which ideas we combined and why.
+
 ### On-board Computation
-*Needs Full Kinematic and PID calculations to be easily referenced and shared the fastest way possible between all other controllers.*
+*The controller should give the other boards timely access to calculated motor commands.*
 
 1. Forward kinematics solving
 2. Inverse kinematics solving
@@ -206,7 +224,7 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 7. Significant quantities of poor temperature feedback should throw an error
 8. Significant electrical noise should throw an error before it damages the controller
 9. Significant force feedback errors should throw an error
-10. Significant force beyond a setable limit should throw an error, but the current position should be held
+10. Significant force beyond a settable limit should throw an error, but the current position should be held
 11. Significant current feedback errors should throw an error
 12. Significant current draw beyond the motor's indicated limit should throw an error
 13. Attempts to path to a zone which is sandwiched between two dead zones should throw an error
@@ -219,7 +237,7 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 2. Errors are ranked on their severity
 3. Safety boundary constraints
 4. Automatic temperature shutoff
-5. A fuse should be included to prevent the user from accidentally overvolting the controller
+5. Protect the controller against excessive current with a fuse. Address overvoltage separately.
 6. The controller should be able to understand the position of the arm immediately after being started up
 7. Controller should be able to have an emergency shut off command which cuts power to the motor
 8. Controller should be able to stop mid-movement from an external command
@@ -229,7 +247,7 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 ### Board Specs
 *The controller should be small but hardy in order to improve the range of use cases.*
 
-1. Ambient temperature range from 0-50 C
+1. Ambient temperature range from 0–50 °C
 2. Controller should be capable of withstanding external electrical noise
 3. The controller should consume minimal power
 4. Controller should be compact
@@ -266,5 +284,5 @@ A3: Students would benefit from a simple, user-friendly interface, clear error m
 9. Controller should be easy to install
 10. Components of the PCB should be clearly labelled
 11. The controller should have a clear diagram in its manual
-12. The controllers code should be well documented to ensure an end user understands what each function does
+12. The controller’s code should be well documented to ensure an end user understands what each function does
 13. Parameters which may be dangerous to edit should be clearly identified as such

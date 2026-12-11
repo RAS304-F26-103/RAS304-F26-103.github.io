@@ -1,32 +1,30 @@
 ---
 title: Home
-tags:
-- tag1
-- tag2
 ---
-<center>
-<font size="8">Motor Controller System<br>
-<font size="5">Team 103<br>
-**Submission: October, 28, 2026**<br>
-Fall 2026<br>
-<font size="4">Arizona State University<br>
-**EGR 304**<br>
-Professor Thangavelu<br>
-  
 
+<center>
+<h1>Motor Controller System</h1>
+<strong>Team 103</strong><br>
+RAS 304 · Fall 2026<br>
+Arizona State University<br>
+Professor Thangavelu
 </center>
 
 ## Team Introduction
-The purpose of this datasheet is to document the work on the design of the motor controller and it's subsystems. This website includes the team organization, benchmarking, requirements, design ideation, block diagram, and the software proposal. 
 
-The motor controller is made up of 4 subsystems in a web formation with the main and temperature subsytems connected to all others with the motor encoder and control subsystems only connected to the control subsystems. The main control performs calculations needed based on the data it recieves from the motor encoder subsystem and sends it out to the motor control system to drive the motors while the temperature subsystem monitors the other subsystems for safety.
+Our project is a controller for a robotic arm with two moving joints. Connor’s board calculates how much to drive each motor from the requested angles and the measured shaft positions. Walker designed the two motor outputs, and Elijah’s board reads both shaft encoders. We plan to use Ayaan’s board for a separate motor at the tool end of the arm. It measures its own motor current and can stop that motor locally. The [team block diagram](06-team-block-diagram.md) shows how the boards fit together.
 
+## Team Members and Individual Datasheets
 
-## Team Members Datasheet links
+| Team member | Subsystem | Individual datasheet |
+| --- | --- | --- |
+| Ayaan Ahmad | Tool motor drive and current monitoring | [Motor controller](https://mahmad62asu.github.io/RAS304-Individual-Datasheet/) |
+| Connor Loos | Main controller and host communication | [Main controller](https://cmloos.github.io/cmloos_RAS304_F26/) |
+| Elijah Koiki | Encoder signal conditioning and counting | [Encoder board](https://kek-koiki.github.io/kkoiki_RAS304_F26/) |
+| Walker Knaggs | Motor driver for both joints | [Motor driver](https://wknaggs.github.io/wknaggs_RAS304_F26/) |
 
-| **Team Member**        |**Ind Datasheet Links** |
-| ---------------------- | -----------------------|
-| Ayaan Ahmad            | [AyaanAhmad.GitHub](https://mahmad62asu.github.io/RAS304-Individual-Datasheet/) |
-| Connor Loos            | [ConnorLoos.GitHub](https://cmloos.github.io/cmloos_RAS304_F26/) |
-| Elijah Koiki           | [ElijahKoiki.GitHub](https://kek-koiki.github.io/kkoiki_RAS304_F26/) |
-| Walker Knaggs          | [WalkerKnaggs.GitHub](https://wknaggs.github.io/wknaggs_RAS304_F26/) |
+## Bench tests
+
+Ayaan’s board turned a DC motor at 80% duty. Elijah measured a change in the direction of the counts on both channels when the shafts reversed. We tested these functions separately. The [connection tables](Connections.md) show the proposed wiring for a combined test.
+
+The [software design](07-Software%20Proposal.md) explains what each program sends and receives. The [resources](Resources.md) include diagrams and links to the individual bench photos. Our [reflection](Reflection.md) covers the changes we would make on another build.
