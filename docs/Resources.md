@@ -10,7 +10,7 @@ title: Resources
 
 *Final CAD layout of the arm and enclosure.*
 
-In the rush on the last day, we forgot to take a photo and record a video of the assembled system. Our [bench photos, motor video and encoder readings](#subsystem-tests) cover the individual subsystem tests.
+In the rush on the last day, we forgot to take a final photo and record a video of the assembled arm. The photos and video we have show [individual subsystem tests](#subsystem-tests).
 
 The shoulder motor raises the boom in pitch. The wrist motor rolls the pointer about the boom’s axis. The model measures 124 mm from the shoulder to the tool face and 161 mm to the pointer tip. The pointer attaches with two screws. Ayaan’s separate tool motor was tested on the bench and has no mount in this model.
 
@@ -18,6 +18,20 @@ The enclosure has four bays. Elijah’s encoder board uses fixed mounting posts.
 
 - [Arm and enclosure CAD (ZIP)](image/Team103-Robot-Arm.zip) includes 23 part models in STEP and STL, two STEP assemblies, the Blender model, build scripts and print lists.
 - [Illustrated assembly manual (PDF)](image/Team103-Illustrated-Assembly-Manual.pdf) covers the arm, cable routing, trays and removable tools. See page 7 for the electronics.
+
+## Robotic arm code
+
+The mechanical design uses two Python scripts. Save them together and run [build_arm.py](arm/build_arm.py) first to generate the arm, the electronics trays and the STEP assembly. Then run [build_accessories.py](arm/build_accessories.py) to generate the optional tools and stands. Both scripts use CadQuery and trimesh.
+
+The controllers run separate programs. The table lists what each program does and which parts of the arm it covers.
+
+| Program | Function |
+| --- | --- |
+| [Connor’s main controller and PC test program](https://cmloos.github.io/cmloos_RAS304_F26/07-PIC-Programs/PIC-Programs/) | The PC script sends two target angles. The PIC code calculates two drive values when a position packet arrives. |
+| [Elijah’s encoder firmware](firmware/Encoder-main.c) | The PIC counts changes on both encoder inputs. The bench version shows signed counts in MPLAB X and leaves its serial port idle. |
+| [Ayaan’s tool motor firmware](firmware/Tool-motor.c) | The buttons select direction and duty and control the motor at J6. The PIC monitors its current signal and reports local status over J4. |
+
+The [software design](07-Software%20Proposal.md) explains what still needs to be connected and tested before the joint motors can follow commands from the PC.
 
 ## System drawings
 
@@ -39,7 +53,7 @@ Ayaan’s [assembled board](https://mahmad62asu.github.io/RAS304-Individual-Data
 
 Elijah’s [encoder tests](https://kek-koiki.github.io/kkoiki_RAS304_F26/07-Microcontroller-Code/) show the assembled board and the changes in both counts. On reversal, the J2 count changed by −74,098 and the J3 count by −35,925. Converting those changes to angles requires a calibration for each shaft.
 
-Connor’s [main program](https://cmloos.github.io/cmloos_RAS304_F26/07-PIC-Programs/PIC-Programs/) takes angle targets and measured positions in pairs. A combined test needs the encoder readings converted to the same scale and a receiver on Walker’s board.
+A combined test needs encoder readings in the same units as Connor’s targets and a receiver on Walker’s board.
 
 ## Circuit drawings and fabrication files
 

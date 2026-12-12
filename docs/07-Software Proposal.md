@@ -4,6 +4,8 @@ title: Software Design
 
 # Software Design
 
+[Robotic arm code and individual firmware](Resources.md#robotic-arm-code)
+
 The main controller works with angles. The encoder board counts changes on four input pins. The motor driver needs a command for each joint. We kept those jobs separate so a shaft can be checked in the debugger before connecting the control loop. The tool motor has its own buttons, current measurement and shutdown circuit.
 
 ## From a target angle to a drive value
