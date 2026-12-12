@@ -1084,7 +1084,7 @@
 </thead>
 <tbody>
 <tr>
-<td>PC to main UART2</td>
+<td>PC to main controller</td>
 <td><code>A5 lo1 hi1 lo2 hi2 5A</code></td>
 <td>Two targets, each scaled from 0 to 4095.</td>
 </tr>
@@ -1100,11 +1100,12 @@
 </tr>
 <tr>
 <td>Main to tool J4</td>
-<td><code>?</code> or <code>X</code></td>
-<td>The first requests a text reply beginning with <code>PITCH</code>. The second stops an active jog.</td>
+<td><code>3F</code> or <code>58</code></td>
+<td>ASCII <code>?</code> requests a text reply beginning with <code>PITCH</code>. ASCII <code>X</code> stops an active jog.</td>
 </tr>
 </tbody>
 </table>
+<p>Connor’s published code reads the PC packet on UART2. The Nano’s USB serial pins need a <a href="../Connections/#how-the-serial-ports-fit">different UART assignment</a>.</p>
 <p>For example, a 90° target maps to 1023 when the host truncates 4095 × 90 / 360. A second target of 180° maps to 2047. The resulting packet is <code>A5 FF 03 FF 07 5A</code>. This example checks byte order before a motor is connected. The format uses a fixed length and start and end bytes. A valid frame can still contain a wrong or outdated value.</p>
 <h2 id="software-diagrams">Software diagrams</h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../image/sequence.svg" data-desc-position="bottom"><img alt="UML sequence of a proposed joint update and a separate tool query" src="../image/sequence.svg"></a></p>

@@ -22,7 +22,7 @@
 <polyline points="106,145 529,145" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
 <polygon points="529,145 517.0,150.0 517.0,140.0" fill="#374e62"/>
 <rect x="177.5" y="117" width="280.0" height="21" fill="white"/>
-<text x="317.5" y="133" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#223440">Two target angles · UART2</text>
+<text x="317.5" y="133" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="#223440">Two target angles</text>
 <rect x="18" y="179" width="440" height="30" fill="white"/>
 <text x="27" y="201" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#254c77">Joint update when a position pair arrives</text>
 <polyline points="317,258 529,258" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>

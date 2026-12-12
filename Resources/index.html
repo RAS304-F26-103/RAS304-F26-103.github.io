@@ -747,6 +747,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#arm-and-enclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arm and enclosure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#system-drawings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -900,6 +911,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#arm-and-enclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arm and enclosure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#system-drawings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -966,6 +988,16 @@
 
 
 <h1 id="resources">Resources</h1>
+<h2 id="arm-and-enclosure">Arm and enclosure</h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../image/Team103-Arm-and-Enclosure.webp" data-desc-position="bottom"><img alt="CAD view of the four vented electronics bays and the robotic arm with the pointer installed" src="../image/Team103-Arm-and-Enclosure.webp"></a></p>
+<p><em>Final CAD layout of the arm and enclosure.</em></p>
+<p>In the rush on the last day, we forgot to take a photo and record a video of the assembled system. Our <a href="#subsystem-tests">bench photos, motor video and encoder readings</a> cover the individual subsystem tests.</p>
+<p>The shoulder motor raises the boom in pitch. The wrist motor rolls the pointer about the boom’s axis. The model measures 124 mm from the shoulder to the tool face and 161 mm to the pointer tip. The pointer attaches with two screws. Ayaan’s separate tool motor was tested on the bench and has no mount in this model.</p>
+<p>The enclosure has four bays. Elijah’s encoder board uses fixed mounting posts. The other three trays use adjustable supports so each board can line up with its own mounting holes.</p>
+<ul>
+<li><a href="../image/Team103-Robot-Arm.zip">Arm and enclosure CAD (ZIP)</a> includes 23 part models in STEP and STL, two STEP assemblies, the Blender model, build scripts and print lists.</li>
+<li><a href="../image/Team103-Illustrated-Assembly-Manual.pdf">Illustrated assembly manual (PDF)</a> covers the arm, cable routing, trays and removable tools. See page 7 for the electronics.</li>
+</ul>
 <h2 id="system-drawings">System drawings</h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../image/system.svg" data-desc-position="bottom"><img alt="Proposed four-board arrangement for the joint motors, encoders and tool" src="../image/system.svg"></a></p>
 <p>The solid lines show each board’s function. The dashed lines show the connections we still need to verify on the complete arm. The <a href="../Connections/">connection tables</a> give the pin numbers at both ends.</p>
@@ -974,8 +1006,27 @@
 <li><a href="../image/Team103-Concept-Sketches.zip">Concept sketches and editable drawings (ZIP)</a></li>
 </ul>
 <h2 id="subsystem-tests">Subsystem tests</h2>
-<p>Ayaan’s <a href="https://mahmad62asu.github.io/RAS304-Individual-Datasheet/microcontroller-code.html#bench-demonstration">motor demonstration</a> shows the motor connected to J6. The board drove it at 80% duty on the bench. The <a href="https://mahmad62asu.github.io/RAS304-Individual-Datasheet/SOLO100.c">tool program</a> keeps local button control and supports a status request and stop over serial.</p>
-<p>Elijah’s <a href="https://kek-koiki.github.io/kkoiki_RAS304_F26/07-Microcontroller-Code/">encoder tests</a> show the assembled board and the changes in both counts. Connor’s <a href="https://cmloos.github.io/cmloos_RAS304_F26/07-PIC-Programs/PIC-Programs/">main program</a> takes angle targets and measured positions in pairs. A combined test needs the encoder readings converted to the same scale and a receiver on Walker’s board.</p>
+<table>
+<thead>
+<tr>
+<th>Tool motor board</th>
+<th>Encoder board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../image/Tool-motor-bench.webp" data-desc-position="bottom"><img alt="Ayaan’s motor controller wired to a DC motor at J6" src="../image/Tool-motor-bench.webp"></a></td>
+<td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../image/Encoder-bench.webp" data-desc-position="bottom"><img alt="Elijah’s powered Rev D board with an encoder harness connected" src="../image/Encoder-bench.webp"></a></td>
+</tr>
+<tr>
+<td>The tape on the shaft makes rotation visible in the <a href="https://mahmad62asu.github.io/RAS304-Individual-Datasheet/microcontroller-code.html#bench-demonstration">motor video</a>.</td>
+<td>The green LED shows power. The <a href="../07-Software%20Proposal/#encoder-feedback">signed counts</a> show how each shaft responded to reversal.</td>
+</tr>
+</tbody>
+</table>
+<p>Ayaan’s <a href="https://mahmad62asu.github.io/RAS304-Individual-Datasheet/pcb.html#finished-front">assembled board</a> drove the motor at J6 at 80% duty on the bench. The <a href="https://mahmad62asu.github.io/RAS304-Individual-Datasheet/SOLO100.c">tool program</a> keeps local button control and supports a status request and stop over serial.</p>
+<p>Elijah’s <a href="https://kek-koiki.github.io/kkoiki_RAS304_F26/07-Microcontroller-Code/">encoder tests</a> show the assembled board and the changes in both counts. On reversal, the J2 count changed by −74,098 and the J3 count by −35,925. Converting those changes to angles requires a calibration for each shaft.</p>
+<p>Connor’s <a href="https://cmloos.github.io/cmloos_RAS304_F26/07-PIC-Programs/PIC-Programs/">main program</a> takes angle targets and measured positions in pairs. A combined test needs the encoder readings converted to the same scale and a receiver on Walker’s board.</p>
 <h2 id="circuit-drawings-and-fabrication-files">Circuit drawings and fabrication files</h2>
 <table>
 <thead>
