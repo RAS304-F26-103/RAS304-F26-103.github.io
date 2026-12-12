@@ -1088,6 +1088,7 @@
 
 
 <h1 id="software-design">Software Design</h1>
+<p><a href="../Resources/#robotic-arm-code">Robotic arm code and individual firmware</a></p>
 <p>The main controller works with angles. The encoder board counts changes on four input pins. The motor driver needs a command for each joint. We kept those jobs separate so a shaft can be checked in the debugger before connecting the control loop. The tool motor has its own buttons, current measurement and shutdown circuit.</p>
 <h2 id="from-a-target-angle-to-a-drive-value">From a target angle to a drive value</h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../image/sequence.svg" data-desc-position="bottom"><img alt="Proposed sequence of position, drive and tool messages" src="../image/sequence.svg"></a></p>
