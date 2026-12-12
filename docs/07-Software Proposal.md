@@ -10,7 +10,9 @@ The main controller works with angles. The encoder board counts changes on four 
 
 ![Proposed sequence of position, drive and tool messages](image/sequence.svg)
 
-Connor’s host script converts each target in degrees to a number between 0 and 4095. Connor’s code reads target pairs on UART2. Using the Nano’s USB bridge would require [changing that UART assignment](Connections.md#how-the-serial-ports-fit). When a position pair arrives on UART4, the controller divides each value by 4095 and subtracts the measured position from the target. It updates the two control loops independently.
+Connor’s host script converts each target in degrees to a number between 0 and 4095. The main PIC code reads target pairs on UART2. Using the Nano’s USB bridge would require [changing that UART assignment](Connections.md#how-the-serial-ports-fit). When a position pair arrives on UART4, the controller divides each value by 4095 and subtracts the measured position from the target. It updates the two control loops independently.
+
+At startup, `PID_Init` sets both targets to 0.5, halfway through the normalized range. If a position packet arrives before the first PC command, the controller can calculate a nonzero drive value using that default. The proposed startup check in Version 2.0 would keep both outputs disabled until the controller receives a fresh target and a valid position pair.
 
 The published code sets the proportional gain to 1 and the integral and derivative gains to zero. The output is limited to the range 0 to 1 and multiplied by 255. For example, a target of 3072 and a reading of 1024 give an error of 2048 / 4095. The program sends 127 after conversion to an integer. Reversing those values gives zero because the negative part is clipped. This is why reversing a joint needs an agreed direction command.
 
@@ -31,7 +33,7 @@ J3 ended above zero after the reverse run. Subtracting 46,089 from 10,164 shows 
 
 ![Tool firmware states including the separate fault test](image/tool-states.svg)
 
-A short press of SW0 selects one of four settings. SW1 starts a jog after the inputs settle. Releasing it clears both PWM outputs. Holding SW0 while idle starts a separate test with the drive commands at zero. Q1 then pulls the fault line low. The PIC checks whether the line went low and returned high. A completed test ends in DEMO_TRIP. A fault during motion ends in LOCKED.
+A short press of SW0 selects one of four settings. SW1 starts a jog after the inputs settle. Releasing it clears both PWM outputs. Holding SW0 while idle starts a separate test with the drive commands at zero. Q1 then pulls the fault line low. The PIC checks whether the line went low and returned high. A completed test ends in DEMO_TRIP. A fault during motion ends in LOCKED. D6 flashes rapidly in both states. The Nano’s LED0 stays on for DEMO_TRIP and off for LOCKED.
 
 The board still replies with `PITCH` because that is the name in its original firmware. The reply reports the selected direction and duty, the current logic level of the fault input, the latest ADC sample and the peak sample during the jog. A stored lockout can remain after the electrical input clears. The state field and the fault field answer different questions.
 
