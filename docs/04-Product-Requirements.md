@@ -8,7 +8,7 @@ title: Product Requirements
 
 ## What the arm should do
 
-A student enters a target for each of two joints. The controller needs to know where both shafts are before it can decide how to drive the motors. The tool at the end of the arm has a different task. Its motor needs a direction, a run command and a way to shut down if it draws too much current. It has no angle encoder on its own board.
+A student enters a target for each of two joints. The controller needs to know where both shafts are before it can decide how to drive the motors. The [arm model](Resources.md#arm-and-enclosure) uses a passive pointer. An optional powered tool would need a separate motor, direction control and a local overcurrent cutoff. Its controller has no angle encoder.
 
 Our [interview and benchmarking](03-User-Needs-and%20Benchmarking.md) identified two problems that make an arm hard to troubleshoot. A user can send a command without knowing whether it arrived, and a stopped shaft can have several causes. The design gives the operator separate ways to check the command, the encoder counts and the tool fault state.
 

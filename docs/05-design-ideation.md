@@ -16,6 +16,8 @@ The early sketches assigned one motor board to each joint and a fourth board to 
 
 Ayaan Ahmad’s board, originally designed for pitch, now has a separate job at the tool end. Its shunt measures motor current, and its hardware latch can disable that drive independently. Measuring the tool’s payload in kilograms would require separate calibration and sensing.
 
+The [arm design and print files](image/Team103-Robot-Arm.zip) use a shoulder pivot and a wrist that turns a removable pointer. Shortening the shoulder-to-tool distance from 166.8 mm to 124 mm brought the wrist motor closer to the pivot. That reduces the torque its weight puts on the shoulder. The [CAD view and assembly manual](Resources.md#arm-and-enclosure) show the passive pointer and the four board trays.
+
 The motor on Ayaan’s bench turned at 80% duty. Elijah’s bench tests showed that both encoder counts changed direction on reversal. These were separate tests. To check repeatability on the assembled arm, we still need to calibrate counts per degree and measure how closely each joint returns to a target.
 
 See [user needs and benchmarking](03-User-Needs-and%20Benchmarking.md), [product requirements](04-Product-Requirements.md) and the [team block diagram](06-team-block-diagram.md). The original [concept sketches](#concept-sketches) and brainstorming notes follow.

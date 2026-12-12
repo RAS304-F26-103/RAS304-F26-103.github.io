@@ -3,9 +3,9 @@
 <rect x="372" y="63" width="306" height="72" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
 <text x="525.0" y="93.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Host computer</text>
 <text x="525.0" y="117.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Two angle targets</text>
-<polyline points="525,135 525,200" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="525,135 525,200" stroke-dasharray="7 5" fill="none" stroke="#374e62" stroke-width="2.1" stroke-linejoin="round"/>
 <polygon points="525,200 520.0,188.0 530.0,188.0" fill="#374e62"/>
-<text x="540" y="174" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#374e62">USB / UART2</text>
+<text x="540" y="174" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#374e62">Host link (proposed)</text>
 <rect x="355" y="200" width="340" height="100" rx="4" fill="#eff4f8" stroke="#56738e" stroke-width="1.7"/>
 <text x="525.0" y="232.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" fill="#223440">Connor Loos</text>
 <text x="525.0" y="256.0" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#223440">Main controller</text>

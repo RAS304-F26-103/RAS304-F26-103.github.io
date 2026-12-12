@@ -10,11 +10,11 @@ The main controller works with angles. The encoder board counts changes on four 
 
 ![Proposed sequence of position, drive and tool messages](image/sequence.svg)
 
-Connor’s host script converts each target in degrees to a number between 0 and 4095. The PIC receives the two targets on UART2. When a position pair arrives on UART4, the controller divides each value by 4095 and subtracts the measured position from the target. It updates the two control loops independently.
+Connor’s host script converts each target in degrees to a number between 0 and 4095. Connor’s code reads target pairs on UART2. Using the Nano’s USB bridge would require [changing that UART assignment](Connections.md#how-the-serial-ports-fit). When a position pair arrives on UART4, the controller divides each value by 4095 and subtracts the measured position from the target. It updates the two control loops independently.
 
 The published code sets the proportional gain to 1 and the integral and derivative gains to zero. The output is limited to the range 0 to 1 and multiplied by 255. For example, a target of 3072 and a reading of 1024 give an error of 2048 / 4095. The program sends 127 after conversion to an integer. Reversing those values gives zero because the negative part is clipped. This is why reversing a joint needs an agreed direction command.
 
-The [message table](06-team-block-diagram.md#message-structure) shows the two different packet lengths. The PC script listens for a reply over USB, while the main program writes its drive bytes to UART4. The host needs a separate copy on UART2 to display those bytes.
+The [message table](06-team-block-diagram.md#message-structure) shows the two different packet lengths. The PC script listens for a reply over USB, while the main program writes its drive bytes to UART4. For the PC to display the drive bytes, the controller would also need to send a copy over the configured host link.
 
 ## Encoder feedback
 

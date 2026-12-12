@@ -35,10 +35,12 @@ We kept the two joint values together because Connor’s program updates both lo
 
 | Sender and destination | Frame | Meaning |
 | --- | --- | --- |
-| PC to main UART2 | `A5 lo1 hi1 lo2 hi2 5A` | Two targets, each scaled from 0 to 4095. |
+| PC to main controller | `A5 lo1 hi1 lo2 hi2 5A` | Two targets, each scaled from 0 to 4095. |
 | Position source to main UART4 | `AA lo1 hi1 lo2 hi2 55` | Two measured positions in the same units. Elijah’s checkoff program currently exposes raw counts in the debugger. |
 | Main UART4 to driver | `AA drive1 drive2 55` | One unsigned byte per motor. The receiver still needs a direction convention. |
-| Main to tool J4 | `?` or `X` | The first requests a text reply beginning with `PITCH`. The second stops an active jog. |
+| Main to tool J4 | `3F` or `58` | ASCII `?` requests a text reply beginning with `PITCH`. ASCII `X` stops an active jog. |
+
+Connor’s published code reads the PC packet on UART2. The Nano’s USB serial pins need a [different UART assignment](Connections.md#how-the-serial-ports-fit).
 
 For example, a 90° target maps to 1023 when the host truncates 4095 × 90 / 360. A second target of 180° maps to 2047. The resulting packet is `A5 FF 03 FF 07 5A`. This example checks byte order before a motor is connected. The format uses a fixed length and start and end bytes. A valid frame can still contain a wrong or outdated value.
 

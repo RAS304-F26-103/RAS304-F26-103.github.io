@@ -12,7 +12,11 @@ Professor Thangavelu
 
 ## Team Introduction
 
-Our project is a controller for a robotic arm with two moving joints. Connor’s board calculates how much to drive each motor from the requested angles and the measured shaft positions. Walker designed the two motor outputs, and Elijah’s board reads both shaft encoders. We plan to use Ayaan’s board for a separate motor at the tool end of the arm. It measures its own motor current and can stop that motor locally. The [team block diagram](06-team-block-diagram.md) shows how the boards fit together.
+Our controller is designed for a robotic arm with two joints. The shoulder raises and lowers the arm, and the wrist rotates the tool. Connor’s board calculates how much to drive each motor from the requested angles and the measured shaft positions. Walker designed the two motor outputs, and Elijah’s board reads both shaft encoders. We plan to use Ayaan’s board for a separate motor at the tool end of the arm. It measures its own motor current and can stop that motor locally. The [team block diagram](06-team-block-diagram.md) shows how the boards fit together.
+
+![CAD model of the two-axis arm with a demo pointer and four covered PCB bays](image/Assembly-preview.png)
+
+*Team 103 CAD model. The wrist holds a passive pointer. The separate motor we tested on the bench is outside this assembly.* [Arm and enclosure files](Resources.md#arm-and-enclosure)
 
 ## Team Members and Individual Datasheets
 
