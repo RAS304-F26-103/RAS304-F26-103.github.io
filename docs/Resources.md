@@ -6,7 +6,11 @@ title: Resources
 
 ## Arm and enclosure
 
-![CAD rendering of the arm, removable pointer and four electronics covers](image/Assembly-preview.png)
+![CAD view of the four vented electronics bays and the robotic arm with the pointer installed](image/Team103-Arm-and-Enclosure.webp)
+
+*Final CAD layout of the arm and enclosure.*
+
+In the rush on the last day, we forgot to take a photo and record a video of the assembled system. Our [bench photos, motor video and encoder readings](#subsystem-tests) cover the individual subsystem tests.
 
 The shoulder motor raises the boom in pitch. The wrist motor rolls the pointer about the boom’s axis. The model measures 124 mm from the shoulder to the tool face and 161 mm to the pointer tip. The pointer attaches with two screws. Ayaan’s separate tool motor was tested on the bench and has no mount in this model.
 
@@ -26,7 +30,12 @@ The solid lines show each board’s function. The dashed lines show the connecti
 
 ## Subsystem tests
 
-Ayaan’s [motor demonstration](https://mahmad62asu.github.io/RAS304-Individual-Datasheet/microcontroller-code.html#bench-demonstration) shows the motor connected to J6. The [front and back photos](https://mahmad62asu.github.io/RAS304-Individual-Datasheet/pcb.html#finished-front) show the assembled PCB and solder joints. The board drove it at 80% duty on the bench. The [tool program](https://mahmad62asu.github.io/RAS304-Individual-Datasheet/SOLO100.c) keeps local button control and supports a status request and stop over serial.
+| Tool motor board | Encoder board |
+| --- | --- |
+| ![Ayaan’s motor controller wired to a DC motor at J6](image/Tool-motor-bench.webp) | ![Elijah’s powered Rev D board with an encoder harness connected](image/Encoder-bench.webp) |
+| The tape on the shaft makes rotation visible in the [motor video](https://mahmad62asu.github.io/RAS304-Individual-Datasheet/microcontroller-code.html#bench-demonstration). | The green LED shows power. The [signed counts](07-Software%20Proposal.md#encoder-feedback) show how each shaft responded to reversal. |
+
+Ayaan’s [assembled board](https://mahmad62asu.github.io/RAS304-Individual-Datasheet/pcb.html#finished-front) drove the motor at J6 at 80% duty on the bench. The [tool program](https://mahmad62asu.github.io/RAS304-Individual-Datasheet/SOLO100.c) keeps local button control and supports a status request and stop over serial.
 
 Elijah’s [encoder tests](https://kek-koiki.github.io/kkoiki_RAS304_F26/07-Microcontroller-Code/) show the assembled board and the changes in both counts. On reversal, the J2 count changed by −74,098 and the J3 count by −35,925. Converting those changes to angles requires a calibration for each shaft.
 
